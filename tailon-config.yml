@@ -1,0 +1,14 @@
+bind: 0.0.0.0:8080  
+allow-transfers: true
+follow-names: ${TAILON_FOLLOW_NAMES}
+relative-root: ${TAILON_WEB_SERVER_ROOT}
+commands: [tail, grep]
+tail-lines: ${TAILON_TAIL_LINES}
+wrap-lines: ${TAILON_WRAP_LINES}
+
+files:
+  - '/data/${TAILON_FILE_MASK}'
+
+http-auth: basic        # enable authentication (optional)
+users:                  # password access (optional)
+  ${TAILON_USERNAME}: ${TAILON_PASSWORD}
